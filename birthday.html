@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Aditi 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg1:#ff9a9e;
+  --bg2:#fad0c4;
+  --card:#ffffff;
+  --text:#333;
+}
+
+.dark{
+  --bg1:#0f2027;
+  --bg2:#203a43;
+  --card:#111;
+  --text:#eee;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  font-family:'Segoe UI',sans-serif;
+  color:var(--text);
+  overflow:hidden;
+}
+
+.container{
+  background:var(--card);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+  width:90%;
+  max-width:420px;
+  z-index:2;
+}
+
+h1{color:#e91e63;}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  background:#ff4081;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+input{
+  padding:10px;
+  width:80%;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+#letter{
+  margin-top:15px;
+  font-size:18px;
+  line-height:1.6;
+  min-height:120px;
+}
+
+.slideshow{
+  margin-top:15px;
+}
+.slideshow img{
+  width:100%;
+  border-radius:15px;
+}
+
+.toggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:#000;
+  color:#fff;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:18px;
+  z-index:3;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1;
+}
+
+/* FINAL POPUP */
+#finalPopup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+  text-align:center;
+  z-index:5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<button class="toggle" onclick="darkMode()">🕶</button>
+
+<audio id="song" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="container">
+
+  <!-- PASSWORD -->
+  <div id="lock">
+    <h2>🔐 Enter Secret Password</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <br>
+    <button onclick="unlock()">Unlock 💖</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content" style="display:none;">
+    <h1>🎂 Happy Birthday Aditi 💕</h1>
+    <div id="letter"></div>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow">
+      <img id="slide" src="photo1.jpg">
+    </div>
+  </div>
+
+</div>
+
+<!-- FINAL SURPRISE -->
+<div id="finalPopup">
+  <h2>🎁 Final Surprise 💖</h2>
+  <p>
+    You are the most beautiful part of my life ❤️<br>
+    Stay happy forever 😘
+  </p>
+  <button onclick="closePopup()">Love You 💕</button>
+</div>
+
+<script>
+/* DARK MODE */
+function darkMode(){
+  document.body.classList.toggle("dark");
+}
+
+/* PASSWORD */
+function unlock(){
+  if(document.getElementById("pass").value==="aditi"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("content").style.display="block";
+    document.getElementById("song").play();
+    typeWriter();
+    startFireworks();
+    slideshow();
+    setTimeout(showFinal,20000);
+  }else{
+    alert("Wrong password 😢");
+  }
+}
+
+/* TYPEWRITER */
+let text=`तेरी मुस्कान मेरी जान है ❤️
+तेरे बिना सब अधूरा लगता है।
+आज नहीं, हर दिन तुझसे प्यार है।
+Happy Birthday My Love 🎂💖`;
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("letter").innerHTML+=
+      text.charAt(i)==="\n"?"<br>":text.charAt(i);
+    i++;
+    setTimeout(typeWriter,60);
+  }
+}
+
+/* SLIDESHOW + FIREWORK SYNC */
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let index=0;
+function slideshow(){
+  setInterval(()=>{
+    index=(index+1)%photos.length;
+    document.getElementById("slide").src=photos[index];
+    burstFirework();
+  },3000);
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function startFireworks(){
+  setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    burstFirework();
+  },1000);
+}
+
+function burstFirework(){
+  for(let j=0;j<5;j++){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    drawExplosion(x,y);
+  }
+}
+
+function drawExplosion(x,y){
+  for(let i=0;i<40;i++){
+    ctx.beginPath();
+    ctx.arc(
+      x+Math.cos(i)*Math.random()*80,
+      y+Math.sin(i)*Math.random()*80,
+      2,0,Math.PI*2
+    );
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,50%)`;
+    ctx.fill();
+  }
+}
+
+/* FINAL POPUP */
+function showFinal(){
+  document.getElementById("finalPopup").style.display="block";
+}
+function closePopup(){
+  document.getElementById("finalPopup").style.display="none";
+}
+</script>
+
+</body>
+</html>
